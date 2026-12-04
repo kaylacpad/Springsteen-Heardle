@@ -9637,7 +9637,7 @@ function Nt(t) {
           answer: "Bruce Springsteen - Brothers Under the Bridge",
         },
         {
-          url: "https://soundcloud.com/brucespringsteen/the-great-depression?in=brucespringsteen/sets/tracks-ii-the-lost-albums&si=2d62428c3a50423596da53a5624aacb9&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          url: "https://soundcloud.com/brucespringsteen/blind-man?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
           answer: "Bruce Springsteen - Blind Man",
         },
         {
@@ -10645,7 +10645,7 @@ function Nt(t) {
           answer: "Bruce Springsteen - We Shall Overcome",
         },
         {
-          url: "https://soundcloud.com/brucespringsteen/cutting-knife?in=brucespringsteen/sets/tracks-ii-the-lost-albums&si=477a3394f1d94365897041ab2fdb3c81&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          url: "https://soundcloud.com/brucespringsteen/you-lifted-me-up?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
           answer: "Bruce Springsteen - You Lifted Me Up",
         },
         {
@@ -10689,7 +10689,7 @@ function Nt(t) {
           answer: "Bruce Springsteen - Ricky Wants a Man of Her Own",
         },
         {
-          url: "https://soundcloud.com/brucespringsteen/goin-to-california?in=brucespringsteen/sets/tracks-ii-the-lost-albums&si=a182da8fde5d4979b63e2aefa534dc0a&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+          url: "https://soundcloud.com/brucespringsteen/the-western-sea-instrumental?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
           answer: "Bruce Springsteen - The Western Sea (Instrumental)",
         },
         {
