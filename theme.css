@@ -1,0 +1,212 @@
+/* ==========================================================
+   Springsteen Heardle — "Born in the U.S.A." theme
+   Loaded after bundle.css. Delete the <link> to theme.css in
+   index.html to go back to the original look.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap");
+
+:root {
+  --color-bg: #0d1828;          /* midnight denim */
+  --color-fg: #f4ecdc;          /* worn cream */
+  --color-mg: #c8102e;          /* flag red: skip button, borders, unlocked clip */
+  --color-positive: #5b8ac0;    /* faded denim blue: correct guesses, focus */
+  --color-negative: #8e99a8;    /* stonewash gray: skipped / wrong */
+  --color-line: #cdbfa6;        /* muted cream for secondary text + lines */
+  --color-highlight: rgba(244, 236, 220, 0.06);
+
+  --denim-1: #13223a;
+  --denim-2: #0b1524;
+  --tape-dark: #221711;
+  --tape-brown: #4a2f1e;
+  --display-font: "Oswald", "Arial Narrow", Impact, sans-serif;
+}
+
+/* ---------- Denim backdrop ---------- */
+.app-root {
+  background-color: var(--color-bg);
+  background-image:
+    /* soft spotlight from the top */
+    radial-gradient(ellipse at 50% -10%, rgba(91, 138, 192, 0.22), transparent 60%),
+    /* diagonal twill weave */
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, var(--denim-1), var(--denim-2));
+}
+
+/* ---------- Header with flag-stripe rule ---------- */
+.site-header {
+  position: relative;
+}
+.border-b.border-custom-line {
+  border-color: rgba(205, 191, 166, 0.2);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-mg) 0 24px,
+    var(--color-fg) 24px 48px
+  );
+  opacity: 0.85;
+}
+.site-header h1 img {
+  filter: drop-shadow(0 2px 0 rgba(200, 16, 46, 0.55));
+}
+
+/* ---------- Typography ---------- */
+.uppercase,
+.tracking-widest,
+.text-xl.font-semibold {
+  font-family: var(--display-font);
+  letter-spacing: 0.14em;
+}
+.text-xl.font-semibold {
+  text-transform: uppercase;
+  font-size: 1.4rem;
+}
+
+/* Submit button: stencil-red slab */
+button.bg-custom-mg {
+  border-radius: 2px;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  box-shadow: 0 3px 0 #7d0a1d;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+button.bg-custom-mg:hover {
+  filter: brightness(1.1);
+}
+button.bg-custom-mg:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7d0a1d;
+}
+
+/* Guess rows: slightly lifted cards */
+.p-2.mb-2.border.border-custom-mg {
+  background: rgba(13, 24, 40, 0.55);
+  border-radius: 2px;
+}
+
+/* Search box */
+#autoComplete {
+  border-radius: 2px;
+}
+
+/* ---------- Vinyl record play button ---------- */
+.vinyl {
+  width: 4.25rem;
+  height: 4.25rem;
+  border: none !important;
+  color: var(--color-fg);
+  background:
+    /* center label */
+    radial-gradient(circle at center,
+      var(--color-mg) 0 31%,
+      #8f0b21 31% 33%,
+      transparent 33%),
+    /* grooves */
+    repeating-radial-gradient(circle at center,
+      #121212 0 1.5px,
+      #1d1d1d 1.5px 3px),
+    #111;
+  box-shadow:
+    0 0 0 2px rgba(244, 236, 220, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+/* light sheen on the grooves — this is what visibly spins */
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.16) 25deg,
+    transparent 55deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.12) 205deg,
+    transparent 235deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 33%, #000 34%);
+  mask: radial-gradient(circle, transparent 33%, #000 34%);
+  pointer-events: none;
+}
+.vinyl svg {
+  width: 18px;
+  height: 18px;
+}
+.vinyl:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 2px rgba(200, 16, 46, 0.5),
+    0 8px 22px rgba(0, 0, 0, 0.6);
+}
+/* while the clip plays, the whole record spins (the equalizer on the
+   label is counter-rotated so it stays upright) */
+.vinyl:has(.gg-loadbar-sound) {
+  animation: vinyl-spin 1.8s linear infinite;
+}
+.vinyl:has(.gg-loadbar-sound) > .relative {
+  animation: vinyl-spin 1.8s linear infinite reverse;
+}
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Cassette-tape progress bar ---------- */
+.tape {
+  height: 0.95rem !important;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(180deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 3px),
+    var(--tape-dark);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(244, 236, 220, 0.1);
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+/* the part of the clip you've unlocked */
+.tape-unlocked {
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 45%,
+      rgba(0, 0, 0, 0.25)),
+    repeating-linear-gradient(180deg,
+      rgba(0, 0, 0, 0.18) 0 1px,
+      transparent 1px 3px),
+    var(--tape-brown) !important;
+}
+/* the part that has already played */
+.tape-played {
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.28),
+      transparent 50%,
+      rgba(0, 0, 0, 0.2)),
+    var(--color-mg) !important;
+  box-shadow: 0 0 8px rgba(200, 16, 46, 0.65);
+  transition: width 0.1s linear;
+}
+
+/* ---------- Respect reduced-motion settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vinyl:has(.gg-loadbar-sound),
+  .vinyl:has(.gg-loadbar-sound) > .relative {
+    animation: none;
+  }
+}

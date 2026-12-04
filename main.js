@@ -796,7 +796,7 @@ Q(a.$$.fragment),
 
 
   const img = document.createElement("img");
-  img.src = "https://raw.githubusercontent.com/kaylacpad/Springsteen-Heardle/main/Springsteen.png";
+  img.src = "Springsteen.png";
   img.alt = "Springsteen Heardle";
   img.style.maxWidth = "300px";
   img.style.width = "100%";
@@ -820,7 +820,7 @@ M(s, "class", "flex flex-1"),
             M(
               r,
               "class",
-              "flex justify-evenly text-custom-fgcolor p-3 items-center"
+              "flex justify-evenly text-custom-fgcolor p-3 items-center site-header"
             ),
             M(n, "class", "max-w-screen-md mx-auto "),
             M(t, "class", "border-b border-custom-line");
@@ -1804,11 +1804,11 @@ M(s, "class", "flex flex-1"),
             (Y = x()),
             (C = w("div")),
             (O = _(L)),
-            M(a, "class", "h-full absolute bg-custom-positive"),
+            M(a, "class", "h-full absolute bg-custom-positive tape-played"),
             T(a, "width", e[10] + "%"),
-            M(o, "class", "h-full absolute bg-custom-mg overflow-hidden"),
+            M(o, "class", "h-full absolute bg-custom-mg overflow-hidden tape-unlocked"),
             T(o, "width", (e[15] ? e[16] : "100") + "%"),
-            M(i, "class", "h-3 w-full relative overflow-hidden "),
+            M(i, "class", "h-3 w-full relative overflow-hidden tape"),
             M(r, "class", "max-w-screen-sm w-full mx-auto px-3 flex-col"),
             M(n, "class", "border-t border-custom-line"),
             M(m, "class", "flex items-center"),
@@ -2219,7 +2219,7 @@ M(s, "class", "flex flex-1"),
             M(
               t,
               "class",
-              "flex justify-center items-center text-custom-fg h-14 w-14 border-2 rounded-full relative overflow-hidden"
+              "flex justify-center items-center text-custom-fg h-14 w-14 border-2 rounded-full relative overflow-hidden vinyl"
             );
         },
         m(e, r) {
@@ -11627,7 +11627,7 @@ function Nt(t) {
           M(
             c,
             "class",
-            "bg-custom-bg text-custom-fg overflow-auto flex flex-col"
+            "bg-custom-bg text-custom-fg overflow-auto flex flex-col app-root"
           ),
           T(c, "height", e[3] + "px");
       },
